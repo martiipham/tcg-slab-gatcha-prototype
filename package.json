@@ -1,0 +1,16 @@
+{
+  "name": "tcg-slab-gatcha-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic collectibles portfolio: product design, probability, economics and operational reliability.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "check": "python3 scripts/check.py",
+    "model": "python3 -m economics",
+    "demo": "python3 scripts/serve.py",
+    "package": "python3 scripts/package.py"
+  }
+}

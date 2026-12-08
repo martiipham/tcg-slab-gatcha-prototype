@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.log
+*.sqlite*
+*.db
+coverage/
+test-results/
+playwright-report/
+dist/
+*.zip
+application-private/
