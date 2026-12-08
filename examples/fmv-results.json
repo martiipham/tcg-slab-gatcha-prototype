@@ -1,0 +1,149 @@
+{
+  "as_of": "2026-12-01",
+  "band_percentiles": [
+    5,
+    95
+  ],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 202612,
+  "currency": "AUD",
+  "data_status": "synthetic",
+  "items": [
+    {
+      "band_high_cents": null,
+      "band_low_cents": null,
+      "band_width_percent": null,
+      "bootstrap_resamples_used": 0,
+      "effective_sales": 1.0,
+      "excluded": {
+        "after_as_of": 0,
+        "stale": 1,
+        "unknown_grade_or_venue": 0
+      },
+      "fmv_cents": null,
+      "id": "sample-03",
+      "name": "Coral Signal",
+      "newest_sale_age_days": 30,
+      "rejected_outlier_ids": [],
+      "sales_supplied": 2,
+      "sales_used": 1,
+      "status": "insufficient"
+    },
+    {
+      "band_high_cents": 5403,
+      "band_low_cents": 5073,
+      "band_width_percent": 6.23,
+      "bootstrap_resamples_used": 2000,
+      "effective_sales": 2.2,
+      "excluded": {
+        "after_as_of": 0,
+        "stale": 0,
+        "unknown_grade_or_venue": 0
+      },
+      "fmv_cents": 5296,
+      "id": "sample-07",
+      "name": "Glacier Loop",
+      "newest_sale_age_days": 20,
+      "rejected_outlier_ids": [],
+      "sales_supplied": 4,
+      "sales_used": 4,
+      "status": "thin"
+    },
+    {
+      "band_high_cents": 12089,
+      "band_low_cents": 10502,
+      "band_width_percent": 14.88,
+      "bootstrap_resamples_used": 2000,
+      "effective_sales": 15.17,
+      "excluded": {
+        "after_as_of": 0,
+        "stale": 1,
+        "unknown_grade_or_venue": 0
+      },
+      "fmv_cents": 10666,
+      "id": "sample-12",
+      "name": "Solar Trace",
+      "newest_sale_age_days": 8,
+      "rejected_outlier_ids": [
+        "sale-022",
+        "sale-030",
+        "sale-032",
+        "sale-033",
+        "sale-034"
+      ],
+      "sales_supplied": 28,
+      "sales_used": 22,
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "All sales, venues, grade factors and listings are invented for this portfolio.",
+    "Grade and venue factors are declared assumptions, not estimated from data.",
+    "MAD rejection removes isolated errors; it cannot detect coordinated wash trades or a consistently mispriced venue.",
+    "The bootstrap band reflects resampling of these comparables only; it ignores stale or missing sales and model error.",
+    "An estimate marked thin or insufficient should not drive automatic pricing."
+  ],
+  "listings": [
+    {
+      "ask_cents": 9900,
+      "band_high_cents": 12089,
+      "band_low_cents": 10502,
+      "card_id": "sample-12",
+      "estimate_status": "ok",
+      "fmv_cents": 10666,
+      "grade": "10",
+      "id": "listing-01",
+      "percent_vs_fmv": -7.18,
+      "position": "below band"
+    },
+    {
+      "ask_cents": 12900,
+      "band_high_cents": 12089,
+      "band_low_cents": 10502,
+      "card_id": "sample-12",
+      "estimate_status": "ok",
+      "fmv_cents": 10666,
+      "grade": "10",
+      "id": "listing-02",
+      "percent_vs_fmv": 20.95,
+      "position": "above band"
+    },
+    {
+      "ask_cents": 7500,
+      "band_high_cents": 7253,
+      "band_low_cents": 6301,
+      "card_id": "sample-12",
+      "estimate_status": "ok",
+      "fmv_cents": 6400,
+      "grade": "9",
+      "id": "listing-03",
+      "percent_vs_fmv": 17.19,
+      "position": "above band"
+    },
+    {
+      "ask_cents": 5600,
+      "band_high_cents": 5403,
+      "band_low_cents": 5073,
+      "card_id": "sample-07",
+      "estimate_status": "thin",
+      "fmv_cents": 5296,
+      "grade": "10",
+      "id": "listing-04",
+      "percent_vs_fmv": 5.74,
+      "position": "above band"
+    },
+    {
+      "ask_cents": 3900,
+      "card_id": "sample-03",
+      "estimate_status": "insufficient",
+      "fmv_cents": null,
+      "grade": "10",
+      "id": "listing-05",
+      "percent_vs_fmv": null,
+      "position": "no estimate"
+    }
+  ],
+  "method": "Time-decayed weighted mean after grade/venue normalisation and log-MAD outlier rejection; percentile bootstrap band",
+  "schema_version": 1,
+  "target_grade": "10"
+}
