@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from .floors import FloorBuybackPolicy, analyse_floor_buyback
+from .fmv import build_fmv_results
 from .model import InventoryItem, Scenario, analyse_inventory, analyse_scenario
 
 
@@ -18,7 +20,13 @@ def build_results(source: dict, trials: int, seed: int) -> dict:
     scenarios = [Scenario(**item) for item in source["scenarios"]]
     if not scenarios or len({scenario.id for scenario in scenarios}) != len(scenarios):
         raise ValueError("provide at least one scenario with unique ids")
-    return {
+    floor_buyback = None
+    if "floor_buyback" in source:
+        if not isinstance(source["floor_buyback"], dict):
+            raise ValueError("floor_buyback must be a JSON object")
+        policy = FloorBuybackPolicy(**source["floor_buyback"])
+        floor_buyback = analyse_floor_buyback(inventory, policy, trials=trials, seed=seed)
+    results = {
         "schema_version": 1,
         "currency": "AUD",
         "data_status": "synthetic",
@@ -34,6 +42,13 @@ def build_results(source: dict, trials: int, seed: int) -> dict:
             "Sampling uses a deterministic simulation RNG, not a cryptographic transaction system.",
         ],
     }
+    if floor_buyback is not None:
+        results["floor_buyback"] = floor_buyback
+        results["limitations"].append(
+            "Floor and buyback policy inputs, take-up, breakage and recovery rates are invented; "
+            "credits are costed at face value when redeemed."
+        )
+    return results
 
 
 def main() -> None:
@@ -42,15 +57,27 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("examples/economics-results.json"))
     parser.add_argument("--trials", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=202_612)
+    parser.add_argument("--fmv-input", type=Path, default=Path("examples/comparable-sales.json"))
+    parser.add_argument("--fmv-output", type=Path, default=Path("examples/fmv-results.json"),
+                        help="FMV uses the seed and resample count declared in its input file")
+    parser.add_argument("--skip-fmv", action="store_true", help="do not read or write the FMV files")
     args = parser.parse_args()
     try:
         source = json.loads(args.input.read_text(encoding="utf-8"))
         results = build_results(source, args.trials, args.seed)
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(results, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+        fmv = None if args.skip_fmv else build_fmv_results(json.loads(args.fmv_input.read_text(encoding="utf-8")))
+        # Validate everything before writing anything.
+        outputs = [(args.output, results)] + ([] if fmv is None else [(args.fmv_output, fmv)])
+        for path, data in outputs:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(f"Cannot build scenarios: {error}")
     print(f"Wrote {len(results['scenarios'])} synthetic scenarios to {args.output}")
+    if "floor_buyback" in results:
+        print(f"Included the floor and buyback analysis in {args.output}")
+    if fmv is not None:
+        print(f"Wrote FMV estimates for {len(fmv['items'])} synthetic items to {args.fmv_output}")
 
 
 if __name__ == "__main__":

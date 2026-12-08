@@ -1,6 +1,171 @@
 {
   "currency": "AUD",
   "data_status": "synthetic",
+  "floor_buyback": {
+    "breakage_sensitivity": [
+      {
+        "credit_breakage_bps": 0,
+        "neutral_buyback_rate": 0.6218562874251496,
+        "operator_contribution_buyback_all_cents": -241.66666666666666,
+        "operator_contribution_configured_cents": 393.3333333333333
+      },
+      {
+        "credit_breakage_bps": 1000,
+        "neutral_buyback_rate": 0.6909514304723886,
+        "operator_contribution_buyback_all_cents": 234.83333333333334,
+        "operator_contribution_configured_cents": 633.25
+      },
+      {
+        "credit_breakage_bps": 2000,
+        "neutral_buyback_rate": 0.7773203592814372,
+        "operator_contribution_buyback_all_cents": 711.3333333333334,
+        "operator_contribution_configured_cents": 873.1666666666666
+      },
+      {
+        "credit_breakage_bps": 3000,
+        "neutral_buyback_rate": 0.888366124893071,
+        "operator_contribution_buyback_all_cents": 1187.8333333333333,
+        "operator_contribution_configured_cents": 1113.0833333333333
+      },
+      {
+        "credit_breakage_bps": 5000,
+        "neutral_buyback_rate": 1.2437125748502993,
+        "operator_contribution_buyback_all_cents": 2140.8333333333335,
+        "operator_contribution_configured_cents": 1592.9166666666667
+      }
+    ],
+    "credit_cost_basis": "face value when redeemed",
+    "customer_buyback_credits_cents": 4765.0,
+    "customer_buyback_credits_to_price": 0.953,
+    "customer_buyback_credits_variance": 3626091.6666666665,
+    "customer_credit_value_breakeven": 1.0235294117647058,
+    "customer_external_sale_cash_cents": 4843.0,
+    "customer_keep_value_cents": 5600.0,
+    "customer_keep_value_to_price": 1.12,
+    "customer_keep_value_variance": 5046666.666666667,
+    "exact": {
+      "customer_buyback_credits_cents": {
+        "denominator": 1,
+        "numerator": 4765
+      },
+      "customer_buyback_credits_to_price": {
+        "denominator": 1000,
+        "numerator": 953
+      },
+      "customer_buyback_credits_variance": {
+        "denominator": 3,
+        "numerator": 10878275
+      },
+      "customer_credit_value_breakeven": {
+        "denominator": 85,
+        "numerator": 87
+      },
+      "customer_external_sale_cash_cents": {
+        "denominator": 1,
+        "numerator": 4843
+      },
+      "customer_keep_value_cents": {
+        "denominator": 1,
+        "numerator": 5600
+      },
+      "customer_keep_value_to_price": {
+        "denominator": 25,
+        "numerator": 28
+      },
+      "customer_keep_value_variance": {
+        "denominator": 3,
+        "numerator": 15140000
+      },
+      "floor_hit_probability": {
+        "denominator": 6,
+        "numerator": 1
+      },
+      "floor_topup_probability": {
+        "denominator": 12,
+        "numerator": 1
+      },
+      "mean_floor_topup_credits_cents": {
+        "denominator": 3,
+        "numerator": 100
+      },
+      "mean_fmv_cents": {
+        "denominator": 3,
+        "numerator": 16700
+      },
+      "neutral_buyback_rate": {
+        "denominator": 3006,
+        "numerator": 2077
+      },
+      "operator_contribution_buyback_all_cents": {
+        "denominator": 6,
+        "numerator": 1409
+      },
+      "operator_contribution_configured_cents": {
+        "denominator": 4,
+        "numerator": 2533
+      },
+      "operator_contribution_configured_variance": {
+        "denominator": 48,
+        "numerator": 113337529
+      },
+      "operator_contribution_keep_all_cents": {
+        "denominator": 3,
+        "numerator": 3095
+      },
+      "zero_contribution_buyback_rate": {
+        "denominator": 1002,
+        "numerator": 1105
+      }
+    },
+    "floor_hit_probability": 0.16666666666666666,
+    "floor_hit_within_pulls": [
+      {
+        "probability": 0.16666666666666666,
+        "pulls": 1
+      },
+      {
+        "probability": 0.3181818181818182,
+        "pulls": 2
+      },
+      {
+        "probability": 0.45454545454545453,
+        "pulls": 3
+      }
+    ],
+    "floor_topup_probability": 0.08333333333333333,
+    "inputs": {
+      "acquisition_marketing_cents": 300,
+      "buyback_bps": 8500,
+      "buyback_take_up_bps": 5000,
+      "credit_breakage_bps": 1000,
+      "external_resale_cost_bps": 1300,
+      "floor_cents": 3200,
+      "fulfilment_cents": 400,
+      "payment_fee_cents": 155,
+      "price_cents": 5000,
+      "recovery_bps": 5500,
+      "session_pulls": 3
+    },
+    "mean_floor_topup_credits_cents": 33.333333333333336,
+    "mean_fmv_cents": 5566.666666666667,
+    "neutral_buyback_rate": 0.6909514304723886,
+    "operator_contribution_buyback_all_cents": 234.83333333333334,
+    "operator_contribution_configured_cents": 633.25,
+    "operator_contribution_configured_variance": 2361198.5208333335,
+    "operator_contribution_keep_all_cents": 1031.6666666666667,
+    "simulation": {
+      "customer_keep_value_cents": 5596.6867,
+      "customer_keep_value_standard_error": 11.5795,
+      "floor_hit_rate": 0.1679,
+      "floor_hit_rate_standard_error": 0.001948,
+      "operator_contribution_configured_cents": 622.6183,
+      "operator_contribution_standard_error": 10.2227,
+      "pulls_per_trial": 3,
+      "seed": 202612,
+      "trials": 10000
+    },
+    "zero_contribution_buyback_rate": 1.1027944111776447
+  },
   "inventory_reference_price_cents": 5000,
   "inventory_summary": {
     "count": 12,
@@ -36,7 +201,8 @@
     "Uniform demand and draw order are assumptions, not observed customer behaviour.",
     "Profit is a simplified batch contribution less fixed overhead; tax, refunds and salaries are not modelled.",
     "Cash movement includes purchase of the full starting inventory; unsold inventory is retained at cost.",
-    "Sampling uses a deterministic simulation RNG, not a cryptographic transaction system."
+    "Sampling uses a deterministic simulation RNG, not a cryptographic transaction system.",
+    "Floor and buyback policy inputs, take-up, breakage and recovery rates are invented; credits are costed at face value when redeemed."
   ],
   "method": "Exact finite-inventory expectations; seeded sampling without replacement",
   "scenarios": [

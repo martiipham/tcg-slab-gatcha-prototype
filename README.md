@@ -32,7 +32,9 @@ Equivalent shortcuts: `npm run check`, `npm run model`, `npm run demo`.
 2. Read [the maths](docs/maths.md): expected value, outcome dispersion and changing odds as a finite inventory is depleted.
 3. Read [the business case](docs/business-case.md): how customer-facing value differs from acquisition cost, contribution and cash requirements.
 4. Read [the product case study](docs/product-case-study.md): what the prototype demonstrates and where evidence is still missing.
-5. Inspect [the draw reference](src/draw.mjs) and [FORGE recovery and records](supporting-work/forge/README.md), alongside their tests.
+5. Use the demo's **Verify a draw** panel, then read [what commit-reveal does and does not prove](docs/fairness.md).
+6. Read [floors and buyback](docs/floors-and-buyback.md) and [the FMV sketch](docs/fmv.md): customer value in cash versus credit, operator break-even rates, and fair value from noisy comparable sales.
+7. Inspect [the draw reference](src/draw.mjs) and [FORGE recovery and records](supporting-work/forge/README.md), alongside their tests.
 
 ## What this demonstrates
 
@@ -41,6 +43,9 @@ Equivalent shortcuts: `npm run check`, `npm run model`, `npm run demo`.
 | Product and engineering | A browser demo, isolated modules, validation and automated checks | A portfolio sample; no production checkout or payment integration |
 | Applied probability | Exact arithmetic, finite-inventory analysis, simulations and a rejection-sampling reference | Simulated outcomes do not establish commercial or cryptographic assurance |
 | Business economics | Explicit revenue, inventory cost, variable cost, contribution and break-even assumptions | Invented inputs; no claim of market profitability |
+| Provably fair draws | WebCrypto commit-reveal reference, browser verifier, pool manifest hash, bias and uniformity tests | Proves the seed was fixed before the client seed; does not prove inventory, timing or seed custody |
+| Floors and buyback | Exact customer value (keep, cash, credit), operator contribution, neutral buyback rate, breakage sensitivity, Monte Carlo cross-check | Take-up, breakage and recovery rates are invented; credits costed at face value |
+| Fair market value | Grade/venue normalisation, MAD outlier rejection, time-decay weights, bootstrap bands, listing over/under | Synthetic comparables; thin markets and wash trades are flagged as limits, not solved |
 | Design | Original synthetic illustrations, accessible controls, responsive layout and plain-language disclosures | No claim of customer research or conversion uplift from this reconstruction |
 | Operations | Bounded recovery decisions and linked execution records | No production SLA or independently anchored audit trail |
 | Growth | An experiment and measurement plan | No fabricated users, cohorts or observed experiment results |
@@ -54,13 +59,17 @@ tcg-slab-gatcha-prototype/
 ├── .nojekyll                       # Serve the static files without Jekyll
 ├── NOTICE.md                       # Rights, scope and AI-assisted contribution
 ├── apps/demo/                      # Static browser demonstration
-├── economics/                      # Exact maths and synthetic business scenarios
+├── economics/                      # Exact maths, floors/buyback and FMV sketch
 ├── examples/                       # Public inputs and reproducible model output
 ├── src/draw.mjs                    # Isolated draw-selection reference
+├── src/fairness.mjs                # Commit-reveal draws (WebCrypto, Node and browser)
 ├── supporting-work/forge/          # Operational reliability example
-├── tests/                          # Numerical, input, recovery and hygiene tests
+├── tests/                          # Numerical, fairness, demo, recovery and hygiene tests
 ├── docs/
 │   ├── maths.md                    # Derivations and assumptions
+│   ├── fairness.md                 # Commit-reveal: what is and is not proven
+│   ├── floors-and-buyback.md       # Floor top-ups, buyback credits, breakage
+│   ├── fmv.md                      # Fair value from comparable sales, and its limits
 │   ├── business-case.md            # Costs, cash and scenario interpretation
 │   ├── product-case-study.md       # Product and design decisions
 │   ├── growth-plan.md              # Proposed experiments, with no invented results

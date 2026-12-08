@@ -1,5 +1,11 @@
 # Changelog
 
+## Fairness and economy modules — 9 December 2026
+
+Added a WebCrypto commit-reveal draw reference (`src/fairness.mjs`) with a browser **Verify a draw** panel, a guaranteed-floor and instant-buyback model (`economics/floors.py`), and a fair-market-value sketch from synthetic comparable sales (`economics/fmv.py`). `python3 -m economics` now also writes the floor analysis into `examples/economics-results.json` and FMV estimates to `examples/fmv-results.json`; earlier results are unchanged. New documents: [fairness](docs/fairness.md), [floors and buyback](docs/floors-and-buyback.md) and [FMV](docs/fmv.md).
+
+All inputs are synthetic. The modules show method and limits; they do not establish operator honesty, real breakage or take-up, or market prices.
+
 ## Demo review — 9 December 2026
 
 Fixed joined words where mobile layouts hide line breaks, increased contrast on the discipline labels, and replaced local-development instructions in error messages with guidance for visitors to the hosted demo. Preserved inventory load errors when using search and filters, and rejected malformed inventory identifiers and model values before rendering results.

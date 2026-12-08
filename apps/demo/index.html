@@ -7,6 +7,7 @@
     <title>TCG Slab Gatcha Site prototype</title>
     <link rel="stylesheet" href="styles.css">
     <script defer src="app.js"></script>
+    <script type="module" src="panels.mjs"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -25,6 +26,7 @@
       <nav aria-label="Main navigation">
         <a href="#collection">Collection</a>
         <a href="#model">Economics</a>
+        <a href="#fairness">Fairness</a>
         <a href="#decisions">How it works</a>
       </nav>
       <span class="version">PUBLIC DEMO / 01</span>
@@ -135,6 +137,95 @@
             </div>
           </div>
         </div>
+      </section>
+      <section id="fairness" class="fairness-section wrap" aria-labelledby="fairness-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CHECK, DON’T TRUST</p>
+            <h2 id="fairness-heading">Verify a draw<span class="title-dot">.</span></h2>
+          </div>
+          <p>Commit-reveal draws, floors and fair value.<br> Every seed, sale and policy is synthetic.</p>
+        </div>
+        <div class="verify-grid">
+          <div class="verify-card">
+            <p class="eyebrow">1 · COMMIT, THEN DRAW</p>
+            <dl class="hash-list">
+              <div>
+                <dt>Server seed commitment (SHA-256)</dt>
+                <dd><code id="commitment-value">Preparing…</code></dd>
+              </div>
+              <div>
+                <dt>Pool manifest hash (12 studies)</dt>
+                <dd><code id="manifest-value">Preparing…</code></dd>
+              </div>
+              <div>
+                <dt>Server seed</dt>
+                <dd><code id="seed-value">Hidden until the draw</code></dd>
+              </div>
+            </dl>
+            <form id="draw-form" class="field-grid">
+              <label>
+                <span>Client seed</span>
+                <input id="client-seed" name="client-seed" autocomplete="off" spellcheck="false" maxlength="64" pattern="[A-Za-z0-9_\-]{1,64}" aria-describedby="client-seed-help" required>
+              </label>
+              <label>
+                <span>Nonce</span>
+                <input id="draw-nonce" name="draw-nonce" inputmode="numeric" pattern="[0-9]+" value="0" required>
+              </label>
+              <p id="client-seed-help" class="field-help">Letters, numbers, hyphens or underscores. Change it before drawing: the commitment above was fixed first.</p>
+              <div class="form-actions">
+                <button id="draw-button" class="button dark" type="submit" disabled>Draw and reveal <span aria-hidden="true">↗</span></button>
+                <button id="rotate-button" class="button outline" type="button" disabled>New server seed</button>
+              </div>
+            </form>
+            <p id="draw-result" class="verify-output" role="status" aria-live="polite">Preparing a commitment…</p>
+          </div>
+          <form id="verify-form" class="verify-card">
+            <fieldset>
+              <legend class="eyebrow">2 · VERIFY ANY REVEALED DRAW</legend>
+              <div class="field-grid">
+                <label class="field-wide">
+                  <span>Revealed server seed (64 hex characters)</span>
+                  <input id="verify-seed" autocomplete="off" spellcheck="false">
+                </label>
+                <label class="field-wide">
+                  <span>Published commitment</span>
+                  <input id="verify-commitment" autocomplete="off" spellcheck="false">
+                </label>
+                <label>
+                  <span>Client seed</span>
+                  <input id="verify-client" autocomplete="off" spellcheck="false">
+                </label>
+                <label>
+                  <span>Nonce</span>
+                  <input id="verify-nonce" inputmode="numeric">
+                </label>
+                <label class="field-wide">
+                  <span>Claimed result</span>
+                  <select id="verify-index"></select>
+                </label>
+              </div>
+              <button id="verify-button" class="button primary" type="submit" disabled>Verify <span aria-hidden="true">✓</span></button>
+            </fieldset>
+            <div id="verify-result" class="verify-output" role="status" aria-live="polite">Draw first, or paste a reveal. Edit any field to see which check fails.</div>
+          </form>
+          <p class="sample-note verify-note">Your browser creates this server seed, so the panel shows the verification arithmetic, not an operator’s honesty. Commit-reveal shows a seed was fixed before your client seed. It does not prove what is in the pool; that needs a published manifest. Read <a href="../../docs/fairness.md">what is and is not proven</a>.</p>
+        </div>
+        <div class="economy-grid">
+          <article class="model-data">
+            <p class="eyebrow">GUARANTEED FLOOR · INSTANT BUYBACK</p>
+            <h3>What a pack is worth, three ways</h3>
+            <p id="floor-status" class="readout-status" role="status">Loading the floor and buyback model…</p>
+            <div id="floor-readout"></div>
+          </article>
+          <article class="model-data">
+            <p class="eyebrow">FAIR MARKET VALUE SKETCH</p>
+            <h3>Comparable sales, with honest bands</h3>
+            <p id="fmv-status" class="readout-status" role="status">Loading fair-value estimates…</p>
+            <div id="fmv-readout"></div>
+          </article>
+        </div>
+        <p class="model-source">Source: <code>src/fairness.mjs</code>, <code>economics/floors.py</code>, <code>economics/fmv.py</code>, <code>examples/economics-results.json</code> and <code>examples/fmv-results.json</code>. See <a href="../../docs/floors-and-buyback.md">floors and buyback</a> and <a href="../../docs/fmv.md">FMV limits</a>.</p>
       </section>
       <section id="decisions" class="decisions-section wrap" aria-labelledby="decisions-heading">
         <div class="section-heading">

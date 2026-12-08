@@ -101,6 +101,10 @@ Uniformity of that mapping is conditional on the words being uniformly distribut
 
 A commitment binds the demonstration seed to a declared scope. A real protocol would also need to bind the canonical inventory and odds, publish the commitment at the right time, enforce nonce uniqueness, protect secret custody and address selective aborts. Those operational guarantees are not supplied by this isolated function. The browser demo is a separate illustration and does not run this Node protocol.
 
+## 8. Related modules
+
+[Commit-reveal draws](fairness.md) reuse the rejection rule above in a browser-compatible verifier. [Floors and buyback](floors-and-buyback.md) extends the single-draw expectations to floor top-ups and credit buybacks. [The FMV sketch](fmv.md) shows where an item's market value could come from, and how uncertain it is.
+
 ## Reproduce and inspect
 
 From the repository root:
