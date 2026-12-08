@@ -38,6 +38,10 @@ Browser automation used local tooling outside the repository. It is not part of 
 
 The archive is built from the approved standalone directory. Its companion manifest records every included file and SHA-256 digest. Git metadata, caches, private application documents and parent workspace content are excluded. The text-pattern and path checks found zero issues in the release candidate.
 
+## Remote verification
+
+The first [GitHub Actions run](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/runs/48111041348) passed on 9 December 2026 (Australia/Perth), using Ubuntu, Node.js 24 and Python 3.12. It ran all 47 tests, export hygiene and syntax checks, then regenerated the economics output and confirmed no difference from the committed examples. The [workflow page](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/workflows/check.yml) records subsequent runs.
+
 ## Limits
 
-GitHub Actions is configured but has not run remotely before upload. This is not a full accessibility audit, penetration test, ownership determination or production certification. The demo includes no real account, payment, fulfilment or customer analytics system. Commercial metrics in Martin's résumé were retained from his supplied résumé at his instruction and are separate from these synthetic examples.
+This is not a full accessibility audit, penetration test, ownership determination or production certification. The demo includes no real account, payment, fulfilment or customer analytics system. Martin's original résumé and separate project addendum are private application materials, outside this repository.

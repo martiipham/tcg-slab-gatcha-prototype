@@ -1,38 +1,36 @@
 # How Martin can share the work
 
-## Two separate packages
+## Share the published portfolio
 
-Send the Fracta résumé and application note directly to the hiring team. Share this repository as the technical portfolio. The résumé and contact details are deliberately outside this repository and its ZIP archive.
+Use [the repository README](https://github.com/martiipham/tcg-slab-gatcha-prototype#readme) as the landing page for reviewers. The [work breakdown](work-breakdown.md) links the eight release workstreams and seven open follow-up issues; the [issue tracker](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues?q=is%3Aissue) shows their current states.
 
-The archive contains one top-level `tcg-slab-gatcha-prototype/` directory. Extract it to a new location outside any existing repository. Do not run publication commands from the private source workspace.
+Martin's original résumé remains unchanged. Send that file and the separate project addendum directly to the hiring team. Application documents and contact details remain outside this repository and its ZIP archive.
 
-## Prepare GitHub
+## Run a local copy
 
-Run these commands from the extracted folder after reading its contents:
+Clone the published repository into a separate directory, then run the checks and demo:
 
 ```sh
+git clone https://github.com/martiipham/tcg-slab-gatcha-prototype.git
+cd tcg-slab-gatcha-prototype
 python3 scripts/check.py
 python3 -m economics
-git init -b main
-git add README.md NOTICE.md CHANGELOG.md package.json .gitignore .gitattributes .editorconfig .nvmrc
-git add apps economics examples src supporting-work tests docs scripts .github
-git diff --cached --stat
-git status --short
-git commit -m "Prepare curated collectibles portfolio prototype"
+python3 scripts/serve.py
 ```
 
-Create an empty repository called `tcg-slab-gatcha-prototype` in the intended GitHub account. Start private if ownership review or sharing scope is still being decided. Add that repository's actual remote and push this new history when ready. No remote URL is preconfigured and no upload is performed by the scripts here.
+Open `http://127.0.0.1:4173/apps/demo/`. Stop the server with Ctrl+C. If the port is occupied, run `python3 scripts/serve.py --port 4189` and use that port in the address.
 
-The CI workflow runs code and hygiene checks on pushes and pull requests. Its configuration follows the official [Python](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) and [Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs) workflow guidance. A local pass is not evidence that GitHub Actions has run.
+The [CI workflow](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/workflows/check.yml) is configured to run code and hygiene checks on pushes and pull requests. Use its run results for current remote status and [the validation record](validation.md) for documented local checks. [P07](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues/7) tracks release verification. Publishing the workflow configuration does not itself establish that a run passed.
 
 ## What to send a reviewer
 
-- The repository's README URL.
-- The separate two-page résumé.
+- [The repository README](https://github.com/martiipham/tcg-slab-gatcha-prototype#readme).
+- Martin's unchanged original résumé, sent privately.
+- The separate project addendum, sent privately.
 - A short note naming Growth, product engineering and technical operations as areas of interest.
 - Optionally, a three-minute recording following the route below.
 
-The README is the landing page. Avoid sending a folder of private research reports or requiring a reviewer to navigate the original workspace.
+The public repository contains the technical examples and their supporting documentation. The separate addendum connects those examples to the application without changing the original résumé.
 
 ## Three-minute walkthrough
 
@@ -49,3 +47,5 @@ python3 scripts/package.py --output ../tcg-slab-gatcha-prototype.zip
 ```
 
 The script runs checks and writes the archive, its SHA-256 checksum and a per-file manifest. It does not include Git history, caches or files outside the export. Review new files before releasing another archive.
+
+The archive contains one top-level `tcg-slab-gatcha-prototype/` directory. Extract it to a separate location to run an offline copy of the same portfolio. A locally rebuilt archive is not uploaded automatically.

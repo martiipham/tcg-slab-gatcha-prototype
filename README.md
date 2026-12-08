@@ -6,11 +6,15 @@ A portfolio by **Martin Pham** exploring a collectibles product through software
 
 This is a deliberately small, runnable reconstruction of selected work from larger private projects. It is not a release of the complete original application. Its purpose is to make the product decisions and underlying calculations easy to inspect.
 
+Published on [GitHub](https://github.com/martiipham/tcg-slab-gatcha-prototype). Explore the [15 work items](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues?q=is%3Aissue) and [workflow runs](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/workflows/check.yml).
+
 ## Start in five minutes
 
 Requirements: Node.js 24 or newer and Python 3.12 or newer. No package installation or credentials are needed.
 
 ```sh
+git clone https://github.com/martiipham/tcg-slab-gatcha-prototype.git
+cd tcg-slab-gatcha-prototype
 python3 scripts/check.py
 python3 -m economics
 python3 scripts/serve.py
@@ -57,7 +61,7 @@ tcg-slab-gatcha-prototype/
 │   ├── product-case-study.md       # Product and design decisions
 │   ├── growth-plan.md              # Proposed experiments, with no invented results
 │   ├── architecture.md             # Boundaries and data flow
-│   ├── work-breakdown.md           # Completed work and proposed GitHub issues
+│   ├── work-breakdown.md           # Release records and open GitHub issues
 │   ├── sharing.md                  # How to share this repository
 │   ├── provenance.md               # Included/excluded material
 │   └── validation.md               # Checked behaviour and limitations
@@ -65,12 +69,12 @@ tcg-slab-gatcha-prototype/
 └── .github/                        # CI checks and a work-item template
 ```
 
-See [the work breakdown](docs/work-breakdown.md) for completed scope and follow-up issues. See [the sharing guide](docs/sharing.md) for safe repository creation and a three-minute walkthrough.
+See [the work breakdown](docs/work-breakdown.md) for completed scope and links to every GitHub issue. See [the sharing guide](docs/sharing.md) for reviewer links and a three-minute walkthrough.
 
 ## Ownership and status
 
 Martin's source-project work centres on product framing, commercial decisions, workflow design and direction of AI-assisted development. This reconstruction also uses AI-assisted implementation. Read [provenance](docs/provenance.md) for the distinction between historical work, newly prepared samples and proposed work.
 
-Commercial résumé evidence is supplied separately to an employer. It is not embedded in this repository. The original private workspace and its Git history are excluded.
+Application materials are supplied separately: Martin's original résumé remains unchanged, with a separate project addendum. Neither is embedded in this repository. The original private workspace and its Git history are excluded.
 
-Local checks are documented in [validation](docs/validation.md). The GitHub workflow is prepared but has not run remotely until this repository is uploaded. No open-source licence is granted; see [NOTICE](NOTICE.md).
+Recorded checks and their limits are documented in [validation](docs/validation.md). See [GitHub Actions](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/workflows/check.yml) for the latest remote results and [P07](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues/7) for release verification. No open-source licence is granted; see [NOTICE](NOTICE.md).
