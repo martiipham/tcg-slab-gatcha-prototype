@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .floors import FloorBuybackPolicy, analyse_floor_buyback
 from .model import InventoryItem, Scenario, analyse_inventory, analyse_scenario
 
 
@@ -18,7 +19,13 @@ def build_results(source: dict, trials: int, seed: int) -> dict:
     scenarios = [Scenario(**item) for item in source["scenarios"]]
     if not scenarios or len({scenario.id for scenario in scenarios}) != len(scenarios):
         raise ValueError("provide at least one scenario with unique ids")
-    return {
+    floor_buyback = None
+    if "floor_buyback" in source:
+        if not isinstance(source["floor_buyback"], dict):
+            raise ValueError("floor_buyback must be a JSON object")
+        policy = FloorBuybackPolicy(**source["floor_buyback"])
+        floor_buyback = analyse_floor_buyback(inventory, policy, trials=trials, seed=seed)
+    results = {
         "schema_version": 1,
         "currency": "AUD",
         "data_status": "synthetic",
@@ -34,6 +41,13 @@ def build_results(source: dict, trials: int, seed: int) -> dict:
             "Sampling uses a deterministic simulation RNG, not a cryptographic transaction system.",
         ],
     }
+    if floor_buyback is not None:
+        results["floor_buyback"] = floor_buyback
+        results["limitations"].append(
+            "Floor and buyback policy inputs, take-up, breakage and recovery rates are invented; "
+            "credits are costed at face value when redeemed."
+        )
+    return results
 
 
 def main() -> None:
@@ -51,6 +65,8 @@ def main() -> None:
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(f"Cannot build scenarios: {error}")
     print(f"Wrote {len(results['scenarios'])} synthetic scenarios to {args.output}")
+    if "floor_buyback" in results:
+        print(f"Included the floor and buyback analysis in {args.output}")
 
 
 if __name__ == "__main__":

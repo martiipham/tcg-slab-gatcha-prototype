@@ -20,5 +20,6 @@
     {"id": "reference", "label": "Reference example", "price_cents": 5000, "payment_fee_bps": 250, "payment_fixed_cents": 30, "fulfilment_cents": 400, "acquisition_marketing_cents": 300, "fixed_overhead_cents": 6000, "demand_min": 6, "demand_max": 10},
     {"id": "higher_acquisition_cost", "label": "Higher acquisition spend", "price_cents": 5000, "payment_fee_bps": 250, "payment_fixed_cents": 30, "fulfilment_cents": 400, "acquisition_marketing_cents": 900, "fixed_overhead_cents": 6000, "demand_min": 6, "demand_max": 10},
     {"id": "slower_sales", "label": "Slower sales", "price_cents": 5000, "payment_fee_bps": 250, "payment_fixed_cents": 30, "fulfilment_cents": 400, "acquisition_marketing_cents": 300, "fixed_overhead_cents": 6000, "demand_min": 2, "demand_max": 6}
-  ]
+  ],
+  "floor_buyback": {"price_cents": 5000, "floor_cents": 3200, "buyback_bps": 8500, "buyback_take_up_bps": 5000, "credit_breakage_bps": 1000, "recovery_bps": 5500, "external_resale_cost_bps": 1300, "payment_fee_bps": 250, "payment_fixed_cents": 30, "fulfilment_cents": 400, "acquisition_marketing_cents": 300, "session_pulls": 3, "breakage_sensitivity_bps": [0, 1000, 2000, 3000, 5000]}
 }
