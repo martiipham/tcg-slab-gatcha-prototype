@@ -98,6 +98,16 @@ const aud = (value) => new Intl.NumberFormat('en-AU', {
 }).format(value);
 let activeFilter = 'all';
 let dialogTrigger = null;
+let inventoryState = 'loading';
+
+function setInventoryState(state) {
+  inventoryState = state;
+  const unavailable = state !== 'ready';
+  $('#search').disabled = unavailable;
+  $('#sample-button').disabled = unavailable;
+  document.querySelectorAll('.filter').forEach((button) => { button.disabled = unavailable; });
+  renderInventory();
+}
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -174,6 +184,14 @@ function slabSvg(study, labelled = false) {
 }
 
 function renderInventory() {
+  if (inventoryState !== 'ready') {
+    $('#inventory').innerHTML = '';
+    $('#no-results').hidden = true;
+    $('#results-count').textContent = inventoryState === 'error'
+      ? 'The collection could not be loaded. Check your connection and reload this page.'
+      : 'Loading studies…';
+    return;
+  }
   const query = $('#search').value.trim().toLowerCase();
   const list = STUDIES.filter((study) =>
     (activeFilter === 'all' || study.series === activeFilter) &&
@@ -234,7 +252,7 @@ function closeStudy() {
 function selectSample() {
   if (!STUDIES.length) return;
   if (!globalThis.crypto?.getRandomValues) {
-    $('#sample-result').textContent = 'Browser randomness is unavailable. Open this demo on localhost in a modern browser.';
+    $('#sample-result').textContent = 'Sampling is unavailable in this browser. Try opening the demo in an up-to-date browser.';
     return;
   }
   const limit = Math.floor(256 / STUDIES.length) * STUDIES.length;
@@ -261,12 +279,64 @@ function renderJsonDetails(scenarios, results) {
   $('#model-details').append(details);
 }
 
+function validateModelResults(results) {
+  if (
+    !results ||
+    !Array.isArray(results.scenarios) ||
+    results.scenarios.length === 0 ||
+    results.data_status !== 'synthetic' ||
+    results.currency !== 'AUD'
+  ) {
+    throw new Error('Unexpected output schema.');
+  }
+  const cardNumbers = [
+    'expected_profit_cents', 'expected_contribution_cents',
+    'expected_orders', 'expected_cash_movement_cents',
+  ];
+  if (!results.scenarios.every((row) =>
+    row &&
+    typeof row.label === 'string' &&
+    row.label.trim().length > 0 &&
+    cardNumbers.every((field) => Number.isFinite(row[field])) &&
+    row.expected_orders >= 0 && row.expected_orders <= STUDIES.length
+  )) {
+    throw new Error('Invalid scenario results.');
+  }
+  const first = results.scenarios[0];
+  const nonnegativeAmounts = [
+    'mean_market_value_cents', 'mean_acquisition_cost_cents', 'initial_inventory_cash_cents',
+  ];
+  const simulation = first.simulation;
+  if (
+    !Number.isSafeInteger(first.price_cents) || first.price_cents <= 0 ||
+    !nonnegativeAmounts.every((field) => Number.isFinite(first[field]) && first[field] >= 0) ||
+    !Number.isFinite(first.probability_below_price) ||
+    first.probability_below_price < 0 || first.probability_below_price > 1 ||
+    !simulation ||
+    !Number.isFinite(simulation.profit_p05_cents) ||
+    !Number.isFinite(simulation.profit_p95_cents) ||
+    simulation.profit_p05_cents > simulation.profit_p95_cents ||
+    !Number.isSafeInteger(simulation.trials) || simulation.trials < 1 ||
+    !Number.isSafeInteger(simulation.seed) || simulation.seed < 0
+  ) {
+    throw new Error('Invalid reference scenario results.');
+  }
+}
+
 async function loadModels() {
+  STUDIES = [];
+  $('#hero-slab').innerHTML = '';
+  setInventoryState('loading');
+  $('#scenario-cards').innerHTML = '';
+  $('#model-details').innerHTML = '';
+  $('#model-status').textContent = 'Loading the reproducible sample model…';
+  $('#model-status').dataset.state = 'loading';
   try {
     const source = await fetch('../../examples/scenarios.json');
     if (!source.ok) throw new Error('Synthetic inventory unavailable.');
     const scenarios = await source.json();
     if (
+      !scenarios ||
       scenarios.data_status !== 'synthetic' ||
       scenarios.currency !== 'AUD' ||
       !Array.isArray(scenarios.inventory) ||
@@ -275,12 +345,15 @@ async function loadModels() {
       throw new Error('Unexpected inventory schema.');
     }
     if (!scenarios.inventory.every((item) =>
+      item &&
+      typeof item.id === 'string' &&
       /^[a-z0-9-]+$/.test(item.id) &&
       typeof item.name === 'string' &&
+      item.name.trim().length > 0 &&
       item.name.length <= 40 &&
       Number.isSafeInteger(item.market_value_cents) &&
       item.market_value_cents >= 0
-    )) {
+    ) || new Set(scenarios.inventory.map((item) => item.id)).size !== scenarios.inventory.length) {
       throw new Error('Invalid synthetic inventory.');
     }
     STUDIES = scenarios.inventory.map((item, index) => ({
@@ -290,18 +363,11 @@ async function loadModels() {
       value: item.market_value_cents / 100,
     }));
     $('#hero-slab').innerHTML = slabSvg(STUDIES[0], true);
-    $('#sample-button').disabled = false;
-    renderInventory();
+    setInventoryState('ready');
     const output = await fetch('../../examples/economics-results.json');
     if (!output.ok) throw new Error('Model output files have not been generated.');
     const results = await output.json();
-    if (
-      !Array.isArray(results.scenarios) ||
-      results.data_status !== 'synthetic' ||
-      results.currency !== 'AUD'
-    ) {
-      throw new Error('Unexpected output schema.');
-    }
+    validateModelResults(results);
     const money = (cents) => aud(cents / 100);
     $('#scenario-cards').innerHTML = results.scenarios.map((row) => `<article class="scenario-card">
         <h4>${escapeHtml(row.label)}</h4>
@@ -348,15 +414,23 @@ async function loadModels() {
         <p class="scenario-detail">${first.simulation.trials.toLocaleString('en-AU')} seeded trials · seed ${first.simulation.seed}. The simulation samples a finite inventory without replacement. Expected profit excludes unsold stock costs; cash movement includes buying all starting stock. Tax, refunds and salaries are excluded.</p>`;
     renderJsonDetails(scenarios, results);
     $('#model-status').textContent = 'Same inventory. Three assumptions about marketing spend and demand.';
+    $('#model-status').dataset.state = 'ready';
   } catch (error) {
-    $('#model-status').textContent = 'Model files are unavailable. Run the repository’s model-generation command, then serve the repository root over localhost and reload.';
+    $('#scenario-cards').innerHTML = '';
+    $('#model-details').innerHTML = '';
+    $('#model-status').textContent = 'The sample model could not be loaded. Check your connection and reload this page.';
     $('#model-status').dataset.state = 'unavailable';
-    if (!STUDIES.length) $('#results-count').textContent = 'Inventory unavailable. Serve the repository root over localhost to load the sample files.';
+    if (inventoryState !== 'ready') {
+      STUDIES = [];
+      $('#hero-slab').innerHTML = '';
+      setInventoryState('error');
+    }
   }
 }
 
 document.querySelectorAll('.filter').forEach((button) => {
   button.addEventListener('click', () => {
+    if (inventoryState !== 'ready') return;
     activeFilter = button.dataset.filter;
     document.querySelectorAll('.filter').forEach((item) => {
       const active = item === button;
