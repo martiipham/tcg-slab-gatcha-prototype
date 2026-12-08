@@ -2,6 +2,8 @@
 
 A portfolio by **Martin Pham** exploring a collectibles product through software, probability, business economics and interface design. FORGE supplies a small supporting example of operational reliability.
 
+**[Try the live prototype](https://martiipham.github.io/tcg-slab-gatcha-prototype/)** — opens in your browser. No installation required.
+
 **Educational prototype. All inventory, artwork, costs and model results in this repository are synthetic. No payments, accounts, live pricing or external services.**
 
 This is a deliberately small, runnable reconstruction of selected work from larger private projects. It is not a release of the complete original application. Its purpose is to make the product decisions and underlying calculations easy to inspect.
@@ -48,6 +50,8 @@ Equivalent shortcuts: `npm run check`, `npm run model`, `npm run demo`.
 ```text
 tcg-slab-gatcha-prototype/
 ├── README.md                       # Start here
+├── index.html                      # GitHub Pages entry, redirects to the demo
+├── .nojekyll                       # Serve the static files without Jekyll
 ├── NOTICE.md                       # Rights, scope and AI-assisted contribution
 ├── apps/demo/                      # Static browser demonstration
 ├── economics/                      # Exact maths and synthetic business scenarios

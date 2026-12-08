@@ -2,9 +2,17 @@
 
 ## Share the published portfolio
 
-Use [the repository README](https://github.com/martiipham/tcg-slab-gatcha-prototype#readme) as the landing page for reviewers. The [work breakdown](work-breakdown.md) links the eight release workstreams and seven open follow-up issues; the [issue tracker](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues?q=is%3Aissue) shows their current states.
+Share **[the live prototype](https://martiipham.github.io/tcg-slab-gatcha-prototype/)** first. Reviewers can explore it in a browser without installing anything.
+
+Use [the repository README](https://github.com/martiipham/tcg-slab-gatcha-prototype#readme) for the code, calculations and case studies. The [work breakdown](work-breakdown.md) links the eight release workstreams and seven open follow-up issues; the [issue tracker](https://github.com/martiipham/tcg-slab-gatcha-prototype/issues?q=is%3Aissue) shows their current states.
 
 Martin's original résumé remains unchanged. Send that file and the separate project addendum directly to the hiring team. Application documents and contact details remain outside this repository and its ZIP archive.
+
+## GitHub Pages publishing
+
+The publishing configuration is **Deploy from a branch → `main` → `/` (root)**. The root [index.html](../index.html) redirects to `apps/demo/` using a relative address and includes an accessible fallback link. The empty [.nojekyll](../.nojekyll) file keeps this a static-file deployment. No build or third-party assets are needed.
+
+Deployment observations belong in [the validation record](validation.md); these configuration files alone do not establish that the public URL is reachable.
 
 ## Run a local copy
 
@@ -24,6 +32,7 @@ The [CI workflow](https://github.com/martiipham/tcg-slab-gatcha-prototype/action
 
 ## What to send a reviewer
 
+- [The live prototype](https://martiipham.github.io/tcg-slab-gatcha-prototype/), with no installation required.
 - [The repository README](https://github.com/martiipham/tcg-slab-gatcha-prototype#readme).
 - Martin's unchanged original résumé, sent privately.
 - The separate project addendum, sent privately.

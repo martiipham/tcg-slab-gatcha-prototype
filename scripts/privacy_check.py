@@ -11,6 +11,7 @@ IGNORED_DIRS = {".git", "__pycache__", ".venv", "node_modules"}
 ALLOWED_ROOT_FILES = {
     "README.md", "NOTICE.md", "CHANGELOG.md", "package.json",
     ".gitignore", ".gitattributes", ".editorconfig", ".nvmrc",
+    "index.html", ".nojekyll",
 }
 ALLOWED_ROOT_DIRS = {
     ".github", "apps", "economics", "examples", "docs", "scripts",
