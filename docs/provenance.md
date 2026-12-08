@@ -7,6 +7,8 @@
 | Browser demo | Newly authored portfolio reconstruction | Original synthetic inventory and illustrations; no imported brand system |
 | Probability and economics package | Standard mathematical methods, informed by the source project's modelling work | Newly written implementation and invented inputs; source venture assumptions omitted |
 | Draw reference | Standard HMAC and rejection-sampling techniques | Isolated, newly prepared implementation with public synthetic fixtures |
+| Commit-reveal reference and verifier | Standard commit-reveal and HMAC constructions | Newly written for this export; public synthetic seeds only |
+| Floor, buyback and FMV models | Standard expected-value, MAD and bootstrap methods | Newly written; every policy rate, sale, venue label and listing is invented |
 | FORGE sample | General recovery and recordkeeping patterns present in the private project | Newly prepared sample; no private runtime, configuration, prompts or logs |
 | Case studies | Review of source code and existing project documents | Summary of contribution and reasoning; detailed private documents excluded |
 | Tests and automation | Written for this export | Results apply to this export only |

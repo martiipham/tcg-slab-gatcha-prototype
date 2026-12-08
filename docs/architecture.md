@@ -22,6 +22,8 @@ The browser demonstrates information design and inventory exploration. Any educa
 
 The economics package owns numerical calculations. Inputs and outputs carry units. Displayed market value, purchase price and acquisition cost remain separate concepts. Derived outputs can be recreated from the public inputs.
 
+The commit-reveal reference (`src/fairness.mjs`) uses only WebCrypto, so the browser's **Verify a draw** panel runs the same code as its Node tests. The floor/buyback model and FMV sketch live in the economics package; the browser displays their generated JSON and does no pricing itself.
+
 The draw reference demonstrates HMAC-based selection and rejection sampling in isolation. Its tests include rejection and invalid-input paths. End-to-end system properties would also depend on seed generation, commitment timing, inventory integrity, access controls and independent verification; those systems are outside this export.
 
 The FORGE sample demonstrates recovery decisions and traceable records on synthetic tasks. It performs no external requests and reads no private operational state. Hash linking can reveal changes against a trusted record or head; it cannot prevent someone who controls the whole file from replacing the entire history.
