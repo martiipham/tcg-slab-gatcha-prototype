@@ -42,6 +42,12 @@ The archive is built from the approved standalone directory. Its companion manif
 
 The first [GitHub Actions run](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/runs/48111041348) passed on 9 December 2026 (Australia/Perth), using Ubuntu, Node.js 24 and Python 3.12. It ran all 47 tests, export hygiene and syntax checks, then regenerated the economics output and confirmed no difference from the committed examples. The [workflow page](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/workflows/check.yml) records subsequent runs.
 
+## GitHub Pages deployment
+
+The [live prototype](https://martiipham.github.io/tcg-slab-gatcha-prototype/) was published on 9 December 2026 (Australia/Perth). The initial [Pages deployment](https://github.com/martiipham/tcg-slab-gatcha-prototype/actions/runs/48111996495) completed successfully from commit `2cf4e10`, with HTTPS enabled.
+
+HTTP checks returned 200 for the root entry page, demo HTML, stylesheet, JavaScript and both model JSON files. Each response matched its repository file byte for byte, with the expected content type. The root entry contains a relative redirect and fallback link to `apps/demo/`. Interactive browser checks above apply to the local version; they were not repeated against the hosted site.
+
 ## Limits
 
 This is not a full accessibility audit, penetration test, ownership determination or production certification. The demo includes no real account, payment, fulfilment or customer analytics system. Martin's original résumé and separate project addendum are private application materials, outside this repository.
